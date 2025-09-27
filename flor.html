@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz cumpleaños mi Regi 💖</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+    #mensaje {
+      position: absolute;
+      bottom: 50px;
+      width: 100%;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="mensaje">
+    <p>Pra você :3</p>
+    <p>🌹 Feliz cumpleaños mi Regi <3 🌹</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const numColores = 36;
+    const colores = [];
+
+    for (let i = 0; i < numColores; i++) {
+      const hue = i * (360 / numColores);
+      colores.push(`hsl(${hue}, 100%, 50%)`);
+    }
+
+    function petalo(radio, angulo) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radio, -angulo/2, angulo/2);
+      ctx.arc(0, 0, radio, angulo/2, -angulo/2, true);
+      ctx.closePath();
+    }
+
+    function dibujarFlor() {
+      ctx.save();
+      ctx.translate(canvas.width/2, canvas.height/2 - 50);
+      for (let i = 0; i < numColores; i++) {
+        ctx.fillStyle = colores[i];
+        ctx.rotate((2 * Math.PI) / numColores);
+        petalo(200, Math.PI / 3);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Centro
+      ctx.beginPath();
+      ctx.fillStyle = "yellow";
+      ctx.arc(canvas.width/2, canvas.height/2 - 50, 40, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dibujarFlor();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz cumpleaños mi Regi 💖</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+    #mensaje {
+      position: absolute;
+      bottom: 50px;
+      width: 100%;
+      font-size: 20px;
+      font-weight: bold;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="mensaje">
+    <p>Pra você :3</p>
+    <p>🌹 Feliz cumpleaños mi Regi <3 🌹</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const numColores = 36;
+    const colores = [];
+
+    for (let i = 0; i < numColores; i++) {
+      const hue = i * (360 / numColores);
+      colores.push(`hsl(${hue}, 100%, 50%)`);
+    }
+
+    function petalo(radio, angulo) {
+      ctx.beginPath();
+      ctx.arc(0, 0, radio, -angulo/2, angulo/2);
+      ctx.arc(0, 0, radio, angulo/2, -angulo/2, true);
+      ctx.closePath();
+    }
+
+    function dibujarFlor() {
+      ctx.save();
+      ctx.translate(canvas.width/2, canvas.height/2 - 50);
+      for (let i = 0; i < numColores; i++) {
+        ctx.fillStyle = colores[i];
+        ctx.rotate((2 * Math.PI) / numColores);
+        petalo(200, Math.PI / 3);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Centro
+      ctx.beginPath();
+      ctx.fillStyle = "yellow";
+      ctx.arc(canvas.width/2, canvas.height/2 - 50, 40, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+
+    function animar() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      dibujarFlor();
+      requestAnimationFrame(animar);
+    }
+
+    animar();
+  </script>
+</body>
+</html>
